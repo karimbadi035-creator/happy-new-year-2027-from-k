@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy New Year 2027</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #0b1026; color: #f4f6ff; padding: 20px; }
+    .card { max-width: 520px; margin: 0 auto 16px; background: rgba(255,255,255,0.06); border-radius: 16px; padding: 18px; }
+    h1, h2 { margin: 0 0 8px; }
+    ul { padding-left: 18px; margin: 8px 0 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card">
+      <h1>Happy New Year 2027</h1>
+      <p id="countdown">Counting down to 2027...</p>
+    </section>
+    <section class="card" aria-label="Our Song">
+      <h2>Our Song</h2>
+      <iframe
+        style="border-radius:12px;width:100%;height:152px;border:0;"
+        src="https://open.spotify.com/embed/track/YOUR_REAL_SPOTIFY_TRACK_ID"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </section>
+    <section class="card">
+      <h2>2-Month LDR Timeline</h2>
+      <p>Month 1: Late-night calls &amp; countdown. Month 2: Planning our next visit.</p>
+    </section>
+    <section class="card">
+      <h2>Phone-Only Bucket List</h2>
+      <ul>
+        <li>Watch midnight fireworks together on call</li>
+        <li>Swap 3 songs we want in 2027</li>
+        <li>Share one childhood photo</li>
+        <li>Do a 10-minute voice note recap</li>
+        <li>Pick our next movie night</li>
+        <li>Write one promise for 2027</li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    const target = new Date('2027-01-01T00:00:00').getTime();
+    const el = document.getElementById('countdown');
+    const tick = () => {
+      const diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      el.textContent = `${d} days, ${h} hours until 2027`;
+    };
+    tick();
+    setInterval(tick, 60000);
+  </script>
+</body>
+</html>
